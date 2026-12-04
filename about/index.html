@@ -292,6 +292,60 @@ nav a.active {
   margin-top: 0;
 }
 
+/* Membership / Badge Card */
+.membership-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px 35px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.membership-info {
+  flex: 1;
+}
+
+.membership-badge-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.membership-info h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.membership-info p {
+  margin: 0;
+  color: #626a62;
+  font-size: 14px;
+}
+
+.membership-logo-box {
+  background: #ffffff;
+  padding: 16px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.membership-logo-box img {
+  max-height: 54px;
+  width: auto;
+  display: block;
+}
+
 .outlook {
   display: flex;
   flex-direction: column;
@@ -408,6 +462,18 @@ footer {
     grid-template-columns: 1fr;
     gap: 18px;
     padding: 25px;
+  }
+
+  .membership-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+    gap: 20px;
+  }
+
+  .membership-logo-box {
+    width: 100%;
+    padding: 18px;
   }
 
   .intro {
@@ -594,6 +660,28 @@ footer {
       </div>
     </div>
   </section>
+
+  <!-- ▼ 追加した「加盟・認定（称号）」セクション ▼ -->
+  <section class="section">
+    <div class="section-header">
+      <h2 data-ja="Membership & Recognition" data-en="Membership & Recognition">Membership & Recognition</h2>
+      <p data-ja="オープンソースエコシステムにおける加盟・認定実績。" data-en="Memberships and recognitions within the open-source ecosystem.">オープンソースエコシステムにおける加盟・認定実績。</p>
+    </div>
+
+    <div class="membership-card">
+      <div class="membership-info">
+        <div class="membership-badge-label">COMMUNITY MEMBER</div>
+        <h3 data-ja="Open Invention Network (OIN) メンバー" data-en="Open Invention Network (OIN) Member">Open Invention Network (OIN) メンバー</h3>
+        <p data-ja="NagisinnraLinux は、Linux およびオープンソースソフトウェアを特許リスクから保護する世界最大のコミュニティ「Open Invention Network」の正式メンバーです。" data-en="NagisinnraLinux is an official member of the Open Invention Network, the largest patent non-aggression community protecting Linux and open-source software.">
+          NagisinnraLinux は、Linux およびオープンソースソフトウェアを特許リスクから保護する世界最大のコミュニティ「Open Invention Network」の正式メンバーです。
+        </p>
+      </div>
+      <div class="membership-logo-box">
+        <img src="/image/oin-member-2-0-horiz-1.png" alt="Open Invention Network Member">
+      </div>
+    </div>
+  </section>
+  <!-- ▲ ここまで ▲ -->
 
   <section class="section">
     <div class="section-header">
