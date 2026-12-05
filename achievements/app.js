@@ -1,3 +1,4 @@
+// 初期表示の標準を必ず日本語に設定（localStorageに保存されていない場合は 'ja'）
 let currentLang = localStorage.getItem('nagisinnra_lang') || 'ja';
 let cachedData = {};
 let charts = {};
@@ -355,7 +356,7 @@ function renderMilestones() {
   });
 }
 
-// G. External Recognition (データがない場合は「準備中」を表示し捏造しない)
+// G. External Recognition (OINメンバー等のロゴ表示対応)
 function renderRecognition() {
   const container = document.getElementById('recognition-container');
   const items = (cachedData.recognition || []).filter(r => r.evidence_url);
@@ -363,12 +364,19 @@ function renderRecognition() {
     container.innerHTML = `<div class="empty-notice">${i18n[currentLang].recognition_empty}</div>`;
     return;
   }
-  container.innerHTML = `<div class="projects-grid">${items.map(r => `
-    <div class="card">
-      <div class="milestone-date">${r.date} — ${t(r.category)}</div>
-      <div class="milestone-title" style="margin: 6px 0;">${t(r.title)}</div>
-      <p class="project-desc">${t(r.summary)}</p>
-      <a href="${r.evidence_url}" target="_blank" rel="noopener">Source / Link &rarr;</a>
+  container.innerHTML = `<div class="recognition-list">${items.map(r => `
+    <div class="card recognition-card">
+      <div class="recognition-info">
+        <div class="milestone-date">${r.date} — ${t(r.category)}</div>
+        <div class="milestone-title" style="margin: 6px 0;">${t(r.title)}</div>
+        <p class="project-desc">${t(r.summary)}</p>
+        <a href="${r.evidence_url}" target="_blank" rel="noopener">Official Link &rarr;</a>
+      </div>
+      ${r.logo_url ? `
+        <div class="recognition-logo-box">
+          <img src="${r.logo_url}" alt="${t(r.title)}">
+        </div>
+      ` : ''}
     </div>
   `).join('')}</div>`;
 }
