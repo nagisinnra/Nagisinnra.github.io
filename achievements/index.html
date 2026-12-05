@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nagisinnra Achievements — Official Records &amp; Milestones</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js (グラフ描画用) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Floating Header (既存サイト準拠) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="https://nagisinnra.f5.si/sinnra" class="brand">
+        <span class="brand-badge">N</span>
+        <span class="brand-name">Nagisinnra Achievements</span>
+      </a>
+      <nav class="header-nav">
+        <a href="#overview" data-i18n="nav_overview">概要</a>
+        <a href="#statistics" data-i18n="nav_stats">統計</a>
+        <a href="#releases" data-i18n="nav_releases">リリース</a>
+        <a href="#projects" data-i18n="nav_projects">製品</a>
+        <a href="#timeline" data-i18n="nav_timeline">年表</a>
+      </nav>
+      <div class="header-actions">
+        <button id="lang-toggle" class="btn-lang" aria-label="Switch Language">EN / JA</button>
+        <a href="https://nagisinnra.f5.si/sinnra" class="btn-primary" data-i18n="btn_official">公式サイト</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span>Nagisinnra Technology Official Records</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="muted">Records of</span><br>
+        <span class="accent">Steady</span> <span class="dark">Progress.</span>
+      </h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        Nagisinnra Technology および NagisinnraLinux の開発実績、リリース履歴、ダウンロード統計を事実に基づき記録・公開する公式アーカイブです。
+      </p>
+    </section>
+
+    <!-- A. Overview -->
+    <section id="overview" class="section">
+      <div class="section-header">
+        <h2 data-i18n="sec_overview">A. Overview — 活動概要</h2>
+        <span class="section-note" id="overview-updated"></span>
+      </div>
+      <div class="grid-overview" id="overview-grid">
+        <!-- JSでJSONから動的生成 -->
+      </div>
+    </section>
+
+    <!-- B. Download Statistics -->
+    <section id="statistics" class="section">
+      <div class="section-header">
+        <h2 data-i18n="sec_stats">B. Download Statistics — ダウンロード実績</h2>
+        <span class="section-note" id="stats-period"></span>
+      </div>
+
+      <div class="stats-summary-card" id="stats-summary">
+        <!-- 累計ダウンロード数など -->
+      </div>
+
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <h3 data-i18n="chart_monthly">月別ダウンロード推移</h3>
+          <div class="canvas-wrapper">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <h3 data-i18n="chart_os">OS別ダウンロード割合</h3>
+          <div class="canvas-wrapper">
+            <canvas id="osChart"></canvas>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <h3 data-i18n="chart_country">国・地域別ダウンロード割合</h3>
+          <div class="canvas-wrapper">
+            <canvas id="countryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 過去の記録アーカイブ表示 -->
+      <details class="archive-details">
+        <summary data-i18n="stats_history_toggle">過去の集計スナップショットを表示</summary>
+        <div id="stats-snapshots" class="snapshots-list"></div>
+      </details>
+    </section>
+
+    <!-- C. Release History -->
+    <section id="releases" class="section">
+      <div class="section-header">
+        <h2 data-i18n="sec_releases">C. Release History — リリース履歴</h2>
+      </div>
+      <div class="releases-list" id="releases-list"></div>
+    </section>
+
+    <!-- E. Projects -->
+    <section id="projects" class="section">
+      <div class="section-header">
+        <h2 data-i18n="sec_projects">D. Projects — 開発プロジェクト一覧</h2>
+      </div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- D. Development History -->
+    <section id="timeline" class="section">
+      <div class="section-header">
+        <h2 data-i18n="sec_timeline">E. Development History — 開発年表</h2>
+      </div>
+      <div class="timeline" id="timeline-list"></div>
+    </section>
+
+    <!-- F. Milestones -->
+    <section id="milestones" class="section">
+      <div class="section-header">
+        <h2 data-i18n="sec_milestones">F. Milestones — 達成記録</h2>
+      </div>
+      <div class="milestones-grid" id="milestones-grid"></div>
+    </section>
+
+    <!-- G. External Recognition -->
+    <section id="recognition" class="section">
+      <div class="section-header">
+        <h2 data-i18n="sec_recognition">G. External Recognition — 外部掲載・評価</h2>
+      </div>
+      <div id="recognition-container"></div>
+    </section>
+  </main>
+
+  <!-- Official Links Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links-title" data-i18n="footer_ecosystem">Nagisinnra Ecosystem</div>
+      <div class="footer-links">
+        <a href="https://nagisinnra.f5.si/sinnra" target="_blank" rel="noopener">Nagisinnra Technology</a>
+        <a href="https://nagisinnra.f5.si/status/" target="_blank" rel="noopener">Status</a>
+        <a href="https://nagisinnra.f5.si/checker" target="_blank" rel="noopener">Checker</a>
+        <a href="https://nagisinnra.f5.si/archive/" target="_blank" rel="noopener">Archive</a>
+        <a href="https://nagisinnra.memo.wiki/" target="_blank" rel="noopener">Wiki</a>
+        <a href="https://nagisinnra.f5.si/hard/" target="_blank" rel="noopener">Hardware DB</a>
+        <a href="https://nagisinnra.f5.si/security/" target="_blank" rel="noopener">Security</a>
+        <a href="https://nagisinnra.f5.si/qa/" target="_blank" rel="noopener">QA</a>
+        <a href="https://nagisinnra.f5.si/browser/" target="_blank" rel="noopener">Browser</a>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; Nagisinnra Technology. All records are verified and maintained without fabrication.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
