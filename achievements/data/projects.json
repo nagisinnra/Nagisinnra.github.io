@@ -7,7 +7,7 @@
       "ja": "必要なものを丁寧にまとめた軽量Linuxディストリビューション。",
       "en": "A lightweight Linux distribution carefully crafted with essential tools."
     },
-    "url": "https://nagisinnra.f5.si/sinnra"
+    "url": "https://nagisinnra.f5.si/"
   },
   {
     "name": "Nagisinnra Browser",
@@ -27,7 +27,7 @@
       "ja": "次世代アーキテクチャを目標に設計を進めている独自OSプロジェクト。",
       "en": "Next-generation operating system project currently under active development."
     },
-    "url": ""
+    "url": "https://nagisinnra.f5.si/nagisinnraos/"
   },
   {
     "name": "Nagisinnra Office",
@@ -37,7 +37,7 @@
       "ja": "低スペック環境でも快適に動作する軽量オフィススイート。",
       "en": "Lightweight office productivity suite designed for low-resource environments."
     },
-    "url": ""
+    "url": "https://sourceforge.net/projects/nagisinnralinux/files/apps/Nagisinnra-Office/"
   },
   {
     "name": "Nagisinnra Tools",
