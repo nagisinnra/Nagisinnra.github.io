@@ -7,7 +7,7 @@
       "ja": "必要なものを丁寧にまとめた軽量Linuxディストリビューション。",
       "en": "A lightweight Linux distribution carefully crafted with essential tools."
     },
-    "url": "https://sourceforge.net/projects/nagisinnralinux/files/"
+    "url": "https://nagisinnra.f5.si/"
   },
   {
     "name": "NagisinnraOS",
@@ -17,7 +17,7 @@
       "ja": "次世代アーキテクチャを目標に設計された独自OSプロジェクト。",
       "en": "Operating system project designed for next-generation architecture."
     },
-    "url": "https://nagisinnra.f5.si/sinnra"
+    "url": "https://nagisinnra.f5.si/nagisinnraos/"
   },
   {
     "name": "Nagisinnra Browser",
@@ -37,7 +37,7 @@
       "ja": "低スペック環境でも快適に動作する軽量オフィススイート。",
       "en": "Lightweight office productivity suite designed for low-resource environments."
     },
-    "url": "https://nagisinnra.f5.si/sinnra"
+    "url": "https://nagisinnra.f5.si/"
   },
   {
     "name": "Nagisinnra Tools",
@@ -47,7 +47,7 @@
       "ja": "システム診断・チェック用Webユーティリティ群（Checker / Hardware DBなど）。",
       "en": "Web-based system diagnostic and hardware verification utilities."
     },
-    "url": "https://nagisinnra.f5.si/checker"
+    "url": "https://nagisinnra.f5.si/tool/"
   },
   {
     "name": "Nagisinnra ID",
