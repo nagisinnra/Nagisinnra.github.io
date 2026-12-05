@@ -12,7 +12,7 @@ const i18n = {
     nav_projects: "製品",
     nav_timeline: "年表",
     btn_official: "公式サイト",
-    hero_desc: "Nagisinnra Technology および NagisinnraLinux の開発実績、リリース履歴、ダウンロード統計を事実に基づき記録・公開する公式アーカイブです。",
+    hero_desc: "Nagisinnraの公式実績と記録",
     sec_overview: "A. Overview — 活動概要",
     sec_stats: "B. Download Statistics — ダウンロード実績",
     chart_monthly: "月別ダウンロード推移",
@@ -52,7 +52,7 @@ const i18n = {
     nav_projects: "Projects",
     nav_timeline: "Timeline",
     btn_official: "Official Site",
-    hero_desc: "The official public archive documenting verified development records, release history, and download statistics for Nagisinnra Technology and NagisinnraLinux.",
+    hero_desc: "Nagisinnra Tech Records",
     sec_overview: "A. Overview",
     sec_stats: "B. Download Statistics",
     chart_monthly: "Monthly Download Trend",
@@ -356,7 +356,7 @@ function renderMilestones() {
   });
 }
 
-// G. External Recognition (OINメンバー等のロゴ表示対応)
+// G. External Recognition (ロゴを完全に排除しテキストのみ表示)
 function renderRecognition() {
   const container = document.getElementById('recognition-container');
   const items = (cachedData.recognition || []).filter(r => r.evidence_url);
@@ -366,17 +366,12 @@ function renderRecognition() {
   }
   container.innerHTML = `<div class="recognition-list">${items.map(r => `
     <div class="card recognition-card">
-      <div class="recognition-info">
+      <div class="recognition-info" style="width: 100%;">
         <div class="milestone-date">${r.date} — ${t(r.category)}</div>
         <div class="milestone-title" style="margin: 6px 0;">${t(r.title)}</div>
         <p class="project-desc">${t(r.summary)}</p>
         <a href="${r.evidence_url}" target="_blank" rel="noopener">Official Link &rarr;</a>
       </div>
-      ${r.logo_url ? `
-        <div class="recognition-logo-box">
-          <img src="${r.logo_url}" alt="${t(r.title)}">
-        </div>
-      ` : ''}
     </div>
   `).join('')}</div>`;
 }
