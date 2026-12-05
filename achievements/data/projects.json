@@ -2,17 +2,27 @@
   {
     "name": "NagisinnraLinux",
     "status": "released",
-    "release_date": "2025-03-01",
+    "release_date": "2026-08-22",
     "description": {
       "ja": "必要なものを丁寧にまとめた軽量Linuxディストリビューション。",
       "en": "A lightweight Linux distribution carefully crafted with essential tools."
     },
-    "url": "https://nagisinnra.f5.si/"
+    "url": "https://sourceforge.net/projects/nagisinnralinux/files/"
+  },
+  {
+    "name": "NagisinnraOS",
+    "status": "released",
+    "release_date": "2026-12-01",
+    "description": {
+      "ja": "次世代アーキテクチャを目標に設計された独自OSプロジェクト。",
+      "en": "Operating system project designed for next-generation architecture."
+    },
+    "url": "https://nagisinnra.f5.si/sinnra"
   },
   {
     "name": "Nagisinnra Browser",
     "status": "released",
-    "release_date": "2025-11-15",
+    "release_date": "2026-12-01",
     "description": {
       "ja": "軽快な動作とプライバシー保護を重視した独自Webブラウザ。",
       "en": "A lightweight web browser focused on speed and privacy."
@@ -20,29 +30,19 @@
     "url": "https://nagisinnra.f5.si/browser/"
   },
   {
-    "name": "NagisinnraOS",
-    "status": "development",
-    "release_date": null,
-    "description": {
-      "ja": "次世代アーキテクチャを目標に設計を進めている独自OSプロジェクト。",
-      "en": "Next-generation operating system project currently under active development."
-    },
-    "url": "https://nagisinnra.f5.si/nagisinnraos/"
-  },
-  {
     "name": "Nagisinnra Office",
-    "status": "development",
-    "release_date": null,
+    "status": "released",
+    "release_date": "2026-12-01",
     "description": {
       "ja": "低スペック環境でも快適に動作する軽量オフィススイート。",
       "en": "Lightweight office productivity suite designed for low-resource environments."
     },
-    "url": "https://sourceforge.net/projects/nagisinnralinux/files/apps/Nagisinnra-Office/"
+    "url": "https://nagisinnra.f5.si/sinnra"
   },
   {
     "name": "Nagisinnra Tools",
     "status": "released",
-    "release_date": "2026-01-10",
+    "release_date": "2026-12-01",
     "description": {
       "ja": "システム診断・チェック用Webユーティリティ群（Checker / Hardware DBなど）。",
       "en": "Web-based system diagnostic and hardware verification utilities."
