@@ -1,26 +1,26 @@
 [
   {
-    "date": "2025-03-01",
+    "date": "2026-08-22",
     "achieved": true,
     "title": { "ja": "NagisinnraLinux 初回リリース", "en": "NagisinnraLinux First Release" },
     "note": { "ja": "一般公開を開始", "en": "Opened to public download" }
   },
   {
-    "date": "2025-06-15",
+    "date": "2026-09-27",
     "achieved": true,
     "title": { "ja": "累計 1,000 ダウンロード達成", "en": "1,000 Cumulative Downloads" },
     "note": { "ja": "公式集計ログにて確認", "en": "Verified via official download logs" }
   },
   {
-    "date": "2025-12-20",
+    "date": "2026-11-14",
     "achieved": true,
     "title": { "ja": "累計 3,000 ダウンロード達成", "en": "3,000 Cumulative Downloads" },
     "note": { "ja": "公式集計ログにて確認", "en": "Verified via official download logs" }
   },
   {
-    "date": "2026-08-28",
+    "date": "2026-11-27",
     "achieved": true,
     "title": { "ja": "累計 4,000 ダウンロード達成", "en": "4,000 Cumulative Downloads" },
-    "note": { "ja": "v1.0.3リリース後に達成", "en": "Reached following v1.0.3 release" }
+    "note": { "ja": "v1.1.1リリース後に達成", "en": "Reached following v1.1.1 release" }
   }
 ]
