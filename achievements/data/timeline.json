@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2025-01",
+    "title": { "ja": "NagisinnraLinux 開発開始", "en": "NagisinnraLinux Development Started" },
+    "description": {
+      "ja": "軽量かつ日常使いしやすいLinuxディストリビューションの設計を開始。",
+      "en": "Initiated design and development of a lightweight Linux distribution."
+    }
+  },
+  {
+    "date": "2025-03",
+    "title": { "ja": "NagisinnraLinux 初回公開", "en": "Initial Public Release of NagisinnraLinux" },
+    "description": {
+      "ja": "最初の安定版ISOイメージを公式サイトおよびミラーにて公開。",
+      "en": "Published the first stable ISO image on official mirrors."
+    }
+  },
+  {
+    "date": "2025-11",
+    "title": { "ja": "Nagisinnra Browser 公開", "en": "Nagisinnra Browser Released" },
+    "description": {
+      "ja": "独自ブラウザプロジェクトの初期バージョンをリリース。",
+      "en": "Released the initial version of Nagisinnra Browser."
+    }
+  }
+]
