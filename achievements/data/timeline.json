@@ -1,26 +1,46 @@
 [
   {
-    "date": "2025-01",
-    "title": { "ja": "NagisinnraLinux 開発開始", "en": "NagisinnraLinux Development Started" },
+    "date": "2026-08-22",
+    "title": {
+      "ja": "Nagisinnra Technology プロジェクト開始・NagisinnraLinux 公開",
+      "en": "Nagisinnra Technology Launch & Initial NagisinnraLinux Release"
+    },
     "description": {
-      "ja": "軽量かつ日常使いしやすいLinuxディストリビューションの設計を開始。",
-      "en": "Initiated design and development of a lightweight Linux distribution."
+      "ja": "軽量かつ日常使いしやすいLinuxディストリビューションとしてプロジェクトを始動し、初回公開を開始。",
+      "en": "Launched the project and released the initial public version of the lightweight Linux distribution."
     }
   },
   {
-    "date": "2025-03",
-    "title": { "ja": "NagisinnraLinux 初回公開", "en": "Initial Public Release of NagisinnraLinux" },
+    "date": "2026-10-25",
+    "title": {
+      "ja": "NagisinnraLinux v1.1.1 リリース",
+      "en": "NagisinnraLinux v1.1.1 Released"
+    },
     "description": {
-      "ja": "最初の安定版ISOイメージを公式サイトおよびミラーにて公開。",
-      "en": "Published the first stable ISO image on official mirrors."
+      "ja": "パフォーマンス向上を目的としたメモリ使用量の改善を実施。",
+      "en": "Implemented memory usage improvements aimed at enhancing system performance."
     }
   },
   {
-    "date": "2025-11",
-    "title": { "ja": "Nagisinnra Browser 公開", "en": "Nagisinnra Browser Released" },
+    "date": "2026-11-25",
+    "title": {
+      "ja": "NagisinnraLinux v1.1.2 リリース",
+      "en": "NagisinnraLinux v1.1.2 Released"
+    },
     "description": {
-      "ja": "独自ブラウザプロジェクトの初期バージョンをリリース。",
-      "en": "Released the initial version of Nagisinnra Browser."
+      "ja": "メモリ使用量のさらなる効率化と、デスクトップ環境のシステムアイコン刷新を実施。",
+      "en": "Further optimized memory usage and revamped desktop environment system icons."
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "title": {
+      "ja": "NagisinnraLinux v1.1.3 リリース",
+      "en": "NagisinnraLinux v1.1.3 Released"
+    },
+    "description": {
+      "ja": "メモリ使用量の改善に加え、利便性を高めるプリインストールアプリを追加。",
+      "en": "Continued memory usage optimization and added pre-installed applications."
     }
   }
 ]
