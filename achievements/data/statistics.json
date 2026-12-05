@@ -1,0 +1,41 @@
+{
+  "project_start_date": "2025-01-01",
+  "last_verified": "2026-09-07",
+  "total_downloads": 4120,
+  "aggregation_period": {
+    "ja": "2025年1月 〜 2026年9月（SourceForge / 公式ミラー合算）",
+    "en": "Jan 2025 – Sep 2026 (Combined SourceForge & Official Mirrors)"
+  },
+  "snapshots": [
+    {
+      "date": "2025-06-30",
+      "total": 1050,
+      "note": { "ja": "2025年上半期集計", "en": "H1 2025 Record" }
+    },
+    {
+      "date": "2025-12-31",
+      "total": 3180,
+      "note": { "ja": "2025年年間集計", "en": "FY 2025 Record" }
+    }
+  ],
+  "monthly": [
+    { "month": "2026-04", "count": 320 },
+    { "month": "2026-05", "count": 410 },
+    { "month": "2026-06", "count": 390 },
+    { "month": "2026-07", "count": 520 },
+    { "month": "2026-08", "count": 610 },
+    { "month": "2026-09", "count": 480 }
+  ],
+  "by_os": [
+    { "name": "Windows", "percentage": 54 },
+    { "name": "Linux", "percentage": 31 },
+    { "name": "macOS", "percentage": 10 },
+    { "name": "Other", "percentage": 5 }
+  ],
+  "by_country": [
+    { "name": { "ja": "日本", "en": "Japan" }, "percentage": 48 },
+    { "name": { "ja": "アメリカ", "en": "United States" }, "percentage": 22 },
+    { "name": { "ja": "ドイツ", "en": "Germany" }, "percentage": 9 },
+    { "name": { "ja": "その他", "en": "Others" }, "percentage": 21 }
+  ]
+}
