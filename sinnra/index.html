@@ -355,14 +355,36 @@ button {
     font-weight: 600;
 }
 
-.id-auth-button {
-    border: 1px solid rgba(20,25,20,.10);
+.nav-right .id-auth-button {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #747770;
+    box-shadow: none;
     cursor: pointer;
     white-space: nowrap;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    transition: color .25s, opacity .25s;
 }
 
-.id-auth-button:disabled {
-    opacity: .6;
+.nav-right .id-auth-button:hover {
+    color: var(--black);
+    transform: none;
+    box-shadow: none;
+}
+
+.nav-right .id-auth-button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 5px;
+    border-radius: 2px;
+}
+
+.nav-right .id-auth-button:disabled {
+    opacity: .45;
     cursor: wait;
 }
 
@@ -2772,16 +2794,16 @@ footer {
     }
 
     .nav-right {
-        gap: 6px;
+        gap: 9px;
     }
 
     .id-auth-user {
         display: none;
     }
 
-    .id-auth-button {
-        padding: 9px 10px;
-        font-size: 8px;
+    .nav-right .id-auth-button {
+        padding: 0;
+        font-size: 9px;
     }
 
     .lang-btn {
@@ -3170,7 +3192,7 @@ footer {
             class="nav-button id-auth-button"
             id="id-auth-button"
             data-i18n="idLogin">
-            Nagisinnra IDでログイン
+            Sign in
         </button>
 
         <a
@@ -4964,7 +4986,7 @@ const translations = {
         navOrg: "Organization",
         navGov: "Governance",
         navContact: "Contact",
-        idLogin: "Nagisinnra IDでログイン",
+        idLogin: "Sign in",
         idLogout: "ログアウト",
         heroLabel: "Nagisinnra Technology · EST. 2026",
         heroTitle: '<span class="gray">Technology,</span><br><span>made</span><span class="green">human.</span>',
@@ -5080,7 +5102,7 @@ const translations = {
         navOrg: "Organization",
         navGov: "Governance",
         navContact: "Contact",
-        idLogin: "Sign in with Nagisinnra ID",
+        idLogin: "Sign in",
         idLogout: "Sign out",
         heroLabel: "Nagisinnra Technology · EST. 2026",
         heroTitle: '<span class="gray">Technology,</span><br><span>made</span><span class="green">human.</span>',
@@ -5223,7 +5245,7 @@ function setLang(lang) {
         const isSignedIn = authButton.dataset.signedIn === "true";
         authButton.textContent = isSignedIn
             ? (translations[lang].idLogout || "ログアウト")
-            : (translations[lang].idLogin || "Nagisinnra IDでログイン");
+            : (translations[lang].idLogin || "Sign in");
     }
 }
 
@@ -5464,7 +5486,7 @@ document
         button.dataset.signedIn = signedIn ? "true" : "false";
         button.textContent = signedIn
             ? (translations[currentLang].idLogout || "ログアウト")
-            : (translations[currentLang].idLogin || "Nagisinnra IDでログイン");
+            : (translations[currentLang].idLogin || "Sign in");
         userLabel.textContent = user ? (user.name || user.nickname || user.email || "Nagisinnra User") : "";
         userLabel.hidden = !user;
         button.setAttribute("aria-label", button.textContent);
