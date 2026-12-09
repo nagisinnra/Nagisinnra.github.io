@@ -345,6 +345,27 @@ button {
     gap: 12px;
 }
 
+.id-auth-user {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--gray);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.id-auth-button {
+    border: 1px solid rgba(20,25,20,.10);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.id-auth-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
 /* 言語切り替えスイッチ（ヘルパー用） */
 .lang-switch {
     background: rgba(255,255,255,0.8);
@@ -2750,6 +2771,23 @@ footer {
 
     }
 
+    .nav-right {
+        gap: 6px;
+    }
+
+    .id-auth-user {
+        display: none;
+    }
+
+    .id-auth-button {
+        padding: 9px 10px;
+        font-size: 8px;
+    }
+
+    .lang-btn {
+        padding: 5px 7px;
+    }
+
 
     .hero {
 
@@ -3125,6 +3163,15 @@ footer {
             <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
             <button class="lang-btn active" id="btn-ja" onclick="setLang('ja')">JP</button>
         </div>
+
+        <span class="id-auth-user" id="id-auth-user" hidden></span>
+        <button
+            type="button"
+            class="nav-button id-auth-button"
+            id="id-auth-button"
+            data-i18n="idLogin">
+            Nagisinnra IDでログイン
+        </button>
 
         <a
             href="#contact"
@@ -4904,6 +4951,7 @@ footer {
      JAVASCRIPT
 ======================================================= -->
 
+<script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 
 /* =========================================================
@@ -4916,6 +4964,8 @@ const translations = {
         navOrg: "Organization",
         navGov: "Governance",
         navContact: "Contact",
+        idLogin: "Nagisinnra IDでログイン",
+        idLogout: "ログアウト",
         heroLabel: "Nagisinnra Technology · EST. 2026",
         heroTitle: '<span class="gray">Technology,</span><br><span>made</span><span class="green">human.</span>',
         heroDesc: "Nagisinnra Technologyは、オープンソースとコンピューティング技術を軸に、新しいソフトウェア体験をつくる技術組織です。<br><br>超軽量Linuxディストリビューション「NagisinnraLinux」を中心として、技術開発と情報発信を行っています。",
@@ -5030,6 +5080,8 @@ const translations = {
         navOrg: "Organization",
         navGov: "Governance",
         navContact: "Contact",
+        idLogin: "Sign in with Nagisinnra ID",
+        idLogout: "Sign out",
         heroLabel: "Nagisinnra Technology · EST. 2026",
         heroTitle: '<span class="gray">Technology,</span><br><span>made</span><span class="green">human.</span>',
         heroDesc: "Nagisinnra Technology is a technical organization creating new software experiences centered around open source and computing technologies.<br><br>We focus on technical development and information dissemination centered on the ultra-lightweight Linux distribution \"NagisinnraLinux\".",
@@ -5165,6 +5217,14 @@ function setLang(lang) {
             el.innerHTML = translations[lang][key];
         }
     });
+
+    const authButton = document.getElementById("id-auth-button");
+    if (authButton && !authButton.disabled) {
+        const isSignedIn = authButton.dataset.signedIn === "true";
+        authButton.textContent = isSignedIn
+            ? (translations[lang].idLogout || "ログアウト")
+            : (translations[lang].idLogin || "Nagisinnra IDでログイン");
+    }
 }
 
 /* =========================================================
@@ -5375,6 +5435,84 @@ document
 
         }
     );
+
+
+/* =========================================================
+   NAGISINNRA ID / AUTH0
+========================================================= */
+
+(async function initNagisinnraID() {
+    const button = document.getElementById("id-auth-button");
+    const userLabel = document.getElementById("id-auth-user");
+    if (!button || !userLabel) return;
+
+    // Public SPA settings only. Never place an Auth0 Client Secret in this file.
+    const auth0Config = {
+        domain: "dev-ms2s8yhagl0kp4hh.us.auth0.com",
+        clientId: "sTQpFVKrUM1mkOsWKXd0kHnMGA3Y8iDo",
+        authorizationParams: {
+            redirect_uri: window.location.origin + window.location.pathname,
+            scope: "openid profile email"
+        }
+    };
+
+    let authClient;
+    let signedIn = false;
+
+    const updateAuthUI = (user) => {
+        signedIn = Boolean(user);
+        button.dataset.signedIn = signedIn ? "true" : "false";
+        button.textContent = signedIn
+            ? (translations[currentLang].idLogout || "ログアウト")
+            : (translations[currentLang].idLogin || "Nagisinnra IDでログイン");
+        userLabel.textContent = user ? (user.name || user.nickname || user.email || "Nagisinnra User") : "";
+        userLabel.hidden = !user;
+        button.setAttribute("aria-label", button.textContent);
+    };
+
+    try {
+        if (!window.auth0 || typeof window.auth0.createAuth0Client !== "function") {
+            throw new Error("Auth0 SDKを読み込めませんでした。");
+        }
+
+        authClient = await window.auth0.createAuth0Client({
+            domain: auth0Config.domain,
+            clientId: auth0Config.clientId,
+            authorizationParams: auth0Config.authorizationParams,
+            cacheLocation: "memory"
+        });
+
+        if (window.location.search.includes("code=") && window.location.search.includes("state=")) {
+            await authClient.handleRedirectCallback();
+            window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+        }
+
+        const authenticated = await authClient.isAuthenticated();
+        updateAuthUI(authenticated ? await authClient.getUser() : null);
+
+        button.addEventListener("click", async () => {
+            button.disabled = true;
+            try {
+                if (signedIn) {
+                    await authClient.logout({
+                        logoutParams: {
+                            returnTo: window.location.origin + window.location.pathname
+                        }
+                    });
+                } else {
+                    await authClient.loginWithRedirect();
+                }
+            } catch (error) {
+                console.error("Nagisinnra ID action failed:", error);
+                button.disabled = false;
+            }
+        });
+    } catch (error) {
+        console.error("Nagisinnra ID initialization failed:", error);
+        button.title = "Nagisinnra IDを初期化できませんでした。Auth0設定とネットワークを確認してください。";
+        button.disabled = true;
+    }
+})();
 
 
 </script>
