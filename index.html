@@ -5270,8 +5270,8 @@ footer {
 
     const updateAuthButton = async () => {
         const authenticated = await authClient.isAuthenticated();
-        authButton.textContent = authenticated ? "ログアウト" : "ログイン";
-        authButton.setAttribute("data-jp", authenticated ? "ログアウト" : "ログイン");
+        authButton.textContent = authenticated ? "Sign out" : "Sign in";
+        authButton.setAttribute("data-jp", authenticated ? "Sign out" : "Sign in");
         authButton.setAttribute("data-en", authenticated ? "Sign out" : "Sign in");
         authButton.disabled = false;
     };
@@ -5302,7 +5302,7 @@ footer {
         });
     } catch (error) {
         console.error("Nagisinnra ID initialization error:", error);
-        authButton.textContent = "ログイン";
+        authButton.textContent = "Sign in";
         authButton.disabled = false;
     }
 })();
