@@ -389,6 +389,34 @@ img {
 }
 
 
+.nav-id-link {
+
+    border: 0;
+    padding: 4px 2px;
+    background: transparent;
+    color: #72746f;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .25s ease;
+}
+
+.nav-id-link:hover {
+    color: var(--text);
+}
+
+.nav-id-link:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+.nav-id-link:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
 .nav-action {
 
     padding: 11px 18px;
@@ -2883,6 +2911,12 @@ footer {
     }
 
 
+    .nav-id-link {
+        font-size: 9px;
+        padding: 4px 1px;
+    }
+
+
     .nav-action {
 
         padding:
@@ -3332,6 +3366,16 @@ footer {
             <button class="lang-btn" data-lang-btn="en">EN</button>
             <button class="lang-btn active" data-lang-btn="jp">JP</button>
         </div>
+
+        <button
+            type="button"
+            class="nav-id-link"
+            id="id-auth-button"
+            data-i18n
+            data-jp="Sign in"
+            data-en="Sign in">
+            Sign in
+        </button>
 
         <a
             href="#download"
@@ -5205,6 +5249,64 @@ footer {
 <!-- =======================================================
      JAVASCRIPT
 ======================================================= -->
+
+<script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+<script>
+/* =========================================================
+   NAGISINNRA ID / AUTH0
+========================================================= */
+(async () => {
+    const authButton = document.getElementById("id-auth-button");
+    if (!authButton || !window.auth0) return;
+
+    const authClient = await auth0.createAuth0Client({
+        domain: "dev-ms2s8yhagl0kp4hh.us.auth0.com",
+        clientId: "sTQpFVKrUM1mkOsWKXd0kHnMGA3Y8iDo",
+        authorizationParams: {
+            redirect_uri: window.location.origin + window.location.pathname
+        },
+        cacheLocation: "memory"
+    });
+
+    const updateAuthButton = async () => {
+        const authenticated = await authClient.isAuthenticated();
+        authButton.textContent = authenticated ? "ログアウト" : "ログイン";
+        authButton.setAttribute("data-jp", authenticated ? "ログアウト" : "ログイン");
+        authButton.setAttribute("data-en", authenticated ? "Sign out" : "Sign in");
+        authButton.disabled = false;
+    };
+
+    authButton.disabled = true;
+    authButton.textContent = "確認中…";
+
+    try {
+        await authClient.handleRedirectCallback().catch(() => {});
+        await updateAuthButton();
+
+        authButton.addEventListener("click", async () => {
+            authButton.disabled = true;
+            try {
+                if (await authClient.isAuthenticated()) {
+                    await authClient.logout({
+                        logoutParams: {
+                            returnTo: window.location.origin + window.location.pathname
+                        }
+                    });
+                } else {
+                    await authClient.loginWithRedirect();
+                }
+            } catch (error) {
+                console.error("Nagisinnra ID authentication error:", error);
+                authButton.disabled = false;
+            }
+        });
+    } catch (error) {
+        console.error("Nagisinnra ID initialization error:", error);
+        authButton.textContent = "ログイン";
+        authButton.disabled = false;
+    }
+})();
+</script>
 
 <script>
 
